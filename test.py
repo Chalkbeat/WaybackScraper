@@ -4,6 +4,7 @@ import re
 import email.utils
 import pandas as pd
 import csv
+from time import sleep
 
 def scrapey(source):
     table = pd.read_csv(source)
@@ -13,14 +14,15 @@ def scrapey(source):
             cache = open(filename, "r")
             content = cache.read()
             cache.close()
-            process_timemap(row, r.content)
-            continue
-        except:
+            process_timemap(row, content)
+        except FileNotFoundError:
             r = requests.get("http://web.archive.org/web/timemap/link/%s" % row.page)
             cache = open(filename, "wb")
             cache.write(r.content)
             cache.close()
             process_timemap(row, r.content.decode())
+        print("Sleeping for 5 seconds")
+        sleep(5)
 
 
 def process_timemap(school, timemap):
@@ -38,7 +40,7 @@ def process_timemap(school, timemap):
             key, value = attrib.split("=")
             row[key] = re.sub(r"^\"|\"$", "", value).strip()
         # if the row is not a memento, skip it
-        if "memento" not in row["rel"]:
+        if row.get("rel") is None or "memento" not in row["rel"]:
             continue
         # convert the date into a Python datetime object
         if "datetime" in row:
@@ -48,6 +50,7 @@ def process_timemap(school, timemap):
     # todo: call a new function to grab each snapshot and save them
     # can we print our variables to understand how they're formatted and what we actually want to save?
     # save all of our variables somehow
+    print(snapshots)
 
 
 scrapey("IndySchool.csv")
