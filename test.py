@@ -5,40 +5,27 @@ import email.utils
 import pandas as pd
 import csv
 
-df='test.csv'
-
-def scrapey():
-  urls = pd.read_csv(df)
-  for row in urls.itertuples(index=False):
+def scrapey(source):
+  table = pd.read_csv(source)
+  for row in table.itertuples(index=False):
       filename="output/"+row.id+"_timemap.txt"
       try:
         cache=open(filename,"r")
         content = cache.read() 
         cache.close()
-        process_timemap(row,r.content.decode())
-        #os.stat(filename)
-        #if it does exist we want to read it and probably call process timestamp with its contents 
+        process_timemap(row,r.content)
         continue
       except:
-         r=requests.get("http://web.archive.org/web/timemap/link/%s" % row.page)
-         pass
-      r=requests.get("http://web.archive.org/web/timemap/link/%s" % row.page)
-      #print(r.content)
-      cache = open(filename,"wb")
-      cache.write(r.content)
-      cache.close()
-      process_timemap(filename,row,r.content.decode())
-      #break
-
-def process_timemap(filename,school,timemap):
-
-  with open(filename) as f:
-    stuff = f.read()
-    print(stuff)
-  # split it on commas followed by newlines
-  # not sure why each line ends with a comma, that's dumb
-  #lines = stuff.split(",\n")
-  for line in stuff:
+        r=requests.get("http://web.archive.org/web/timemap/link/%s" % row.page)
+        cache = open(filename,"wb")
+        cache.write(r.content)
+        cache.close()
+        process_timemap(row,r.content.decode())
+      
+def process_timemap(school, timemap):
+  snapshots = []
+  lines = timemap.split(",\n")
+  for line in lines:
     # the URL is always first, followed by a list of attrib="value" pairs, separated by ;
     # so split the line
     (url, *attribs) = line.split("; ")
@@ -49,14 +36,19 @@ def process_timemap(filename,school,timemap):
     for attrib in attribs:
       (key, value) = attrib.split("=")
       row[key] = re.sub(r"^\"|\"$", "", value).strip()
+    # if the row is not a memento, skip it
+    if "memento" not in row["rel"]:
+      continue
     # convert the date into a Python datetime object
     if "datetime" in row:
       row["datetime"] = email.utils.parsedate_to_datetime(row["datetime"])
+    snapshots.append(row)
+  # todo: filter or cull snapshots so it's not grabbing an unmanageable number
+  # todo: call a new function to grab each snapshot and save them
 
-    # can we print our variables to understand how they're formatted and what we actually want to save?
-    # save all of our variables somehow
-
-scrapey()
+# can we print our variables to understand how they're formatted and what we actually want to save?
+# save all of our variables somehow
+scrapey('IndySchool.csv')
   
 #with open("IndySchool.csv", newline='') as file:
   #reader = csv.DictReader(file)
