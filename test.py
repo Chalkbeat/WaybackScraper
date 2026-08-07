@@ -5,7 +5,7 @@ import email.utils
 import pandas as pd
 import csv
 
-df='IndySchool.csv'
+df='test.csv'
 
 def scrapey():
   urls = pd.read_csv(df)
@@ -27,12 +27,14 @@ def scrapey():
       cache = open(filename,"wb")
       cache.write(r.content)
       cache.close()
-      process_timemap(row,r.content.decode())
+      process_timemap(filename,row,r.content.decode())
       #break
-      
-def process_timemap(school, timemap):
-  with open(row) as f:
+
+def process_timemap(filename,school,timemap):
+
+  with open(filename) as f:
     stuff = f.read()
+    print(stuff)
   # split it on commas followed by newlines
   # not sure why each line ends with a comma, that's dumb
   #lines = stuff.split(",\n")
@@ -50,6 +52,9 @@ def process_timemap(school, timemap):
     # convert the date into a Python datetime object
     if "datetime" in row:
       row["datetime"] = email.utils.parsedate_to_datetime(row["datetime"])
+
+    # can we print our variables to understand how they're formatted and what we actually want to save?
+    # save all of our variables somehow
 
 scrapey()
   
