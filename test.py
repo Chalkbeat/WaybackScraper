@@ -22,8 +22,8 @@ def scrapey(source):
             cache.write(r.content)
             cache.close()
             process_timemap(row, r.content.decode())
-        #print("Sleeping for 5 seconds")
-        #sleep(5)
+            print("Sleeping for 5 seconds")
+            sleep(5)
 
 
 def process_timemap(school, timemap):
@@ -48,21 +48,25 @@ def process_timemap(school, timemap):
         if "datetime" in row:
             row["datetime"] = email.utils.parsedate_to_datetime(row["datetime"])
         snapshots.append(row)
-        filename = "output/shoots.txt"
         #I've created a basic filter but I want to create a more dynamic filter that pulls one snapshot per year. 
         snapshots.sort(key = lambda row: row["datetime"] )
         current = snapshots[0]
         shoots = [ current ]
+        numby = 1
         for row in snapshots:
-          currentDate = current['datetime']
-          date = row['datetime']
-          if date.month != currentDate.month or date.year != currentDate.year:
-              shoots.append(row)
-              current = row
-          else:
-              continue
-        shots = pd.DataFrame(shoots)
-        shots = shots.to_csv("shots.csv")
+            currentDate = current['datetime']
+            date = row['datetime']
+            if date.month != currentDate.month or date.year != currentDate.year:
+                shoots.append(row)
+                current = row
+            else:
+                continue
+            shots = pd.DataFrame(shoots)
+            shots = shots.to_csv("csv/shoot" + str(numby) + ".csv")
+            numby = numby + 1
+            print(numby)
+           
+
 
                 
                   
