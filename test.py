@@ -4,6 +4,7 @@ import re
 import email.utils
 import pandas as pd
 import csv
+import datetime
 from time import sleep
 
 def scrapey(source):
@@ -21,12 +22,13 @@ def scrapey(source):
             cache.write(r.content)
             cache.close()
             process_timemap(row, r.content.decode())
-        print("Sleeping for 5 seconds")
-        sleep(5)
+        #print("Sleeping for 5 seconds")
+        #sleep(5)
 
 
 def process_timemap(school, timemap):
     snapshots = []
+    shoots = []
     lines = timemap.split(",\n")
     for line in lines:
         # the URL is always first, followed by a list of attrib="value" pairs, separated by ;
@@ -46,12 +48,35 @@ def process_timemap(school, timemap):
         if "datetime" in row:
             row["datetime"] = email.utils.parsedate_to_datetime(row["datetime"])
         snapshots.append(row)
+        filename = "output/shoots.txt"
+        #I've created a basic filter but I want to create a more dynamic filter that pulls one snapshot per year. 
+        snapshots.sort(key = lambda row: row["datetime"] )
+        current = snapshots[0]
+        shoots = [ current ]
+        for row in snapshots:
+          currentDate = current['datetime']
+          date = row['datetime']
+          if date.month != currentDate.month or date.year != currentDate.year:
+              shoots.append(row)
+              current = row
+          else:
+              continue
+        shots = pd.DataFrame(shoots)
+        shots = shots.to_csv("shots.csv")
+
+                
+                  
+              
+             
+    
+      
+
     # todo: filter or cull snapshots so it's not grabbing an unmanageable number
     # todo: call a new function to grab each snapshot and save them
     # can we print our variables to understand how they're formatted and what we actually want to save?
     # save all of our variables somehow
-    print(snapshots)    
-
+#def scrapeytoo():
+    #for file in output:
 
 scrapey("IndySchool.csv")
 
