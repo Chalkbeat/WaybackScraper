@@ -50,7 +50,7 @@ def process_timemap(school, timemap):
     # todo: call a new function to grab each snapshot and save them
     # can we print our variables to understand how they're formatted and what we actually want to save?
     # save all of our variables somehow
-    print(snapshots)
+    print(snapshots)    
 
 
 scrapey("IndySchool.csv")
