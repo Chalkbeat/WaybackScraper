@@ -9,21 +9,26 @@ from time import sleep
 
 def scrapey(source):
     table = pd.read_csv(source)
+    snapshots = []
     for row in table.itertuples(index=False):
         filename = "output/" + row.id + "_timemap.txt"
+        snaps = None
         try:
             cache = open(filename, "r")
             content = cache.read()
             cache.close()
-            process_timemap(row, content)
+            snaps = process_timemap(row, content)
         except FileNotFoundError:
             r = requests.get("http://web.archive.org/web/timemap/link/%s" % row.page)
             cache = open(filename, "wb")
             cache.write(r.content)
             cache.close()
-            process_timemap(row, r.content.decode())
+            snaps = process_timemap(row, r.content.decode())
             print("Sleeping for 5 seconds")
             sleep(5)
+        shots = pd.DataFrame(snaps)
+        shots.to_csv("csv/" + row.id + "_snapshots.csv")
+    # write snapshots to a file
 
 
 def process_timemap(school, timemap):
@@ -36,7 +41,7 @@ def process_timemap(school, timemap):
         url, *attribs = line.split("; ")
         # trim the angle brackets off the URL
         url = re.sub(r"^<|>$", "", url)
-        row = {"url": url}
+        row = { "url": url, "name": school.name }
         # for each attribute pair, split it and add its key/value to the row object
         for attrib in attribs:
             key, value = attrib.split("=")
@@ -49,24 +54,20 @@ def process_timemap(school, timemap):
             row["datetime"] = email.utils.parsedate_to_datetime(row["datetime"])
         snapshots.append(row)
         #I've created a basic filter but I want to create a more dynamic filter that pulls one snapshot per year. 
-        snapshots.sort(key = lambda row: row["datetime"] )
-        current = snapshots[0]
-        shoots = [ current ]
-        numby = 1
-        for row in snapshots:
-            currentDate = current['datetime']
-            date = row['datetime']
-            if date.month != currentDate.month or date.year != currentDate.year:
-                shoots.append(row)
-                current = row
-            else:
-                continue
-            shots = pd.DataFrame(shoots)
-            shots = shots.to_csv("csv/shoot" + str(numby) + ".csv")
-            numby = numby + 1
-            print(numby)
+    snapshots.sort(key = lambda row: row["datetime"] )
+    current = snapshots[0]
+    shoots = [ current ]
+    for row in snapshots:
+        currentDate = current['datetime']
+        date = row['datetime']
+        if date.month != currentDate.month or date.year != currentDate.year:
+            shoots.append(row)
+            current = row
+        else:
+            continue
+    return shoots
+    
            
-
 
                 
                   
