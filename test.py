@@ -9,7 +9,6 @@ from time import sleep
 
 def scrapey(source):
     table = pd.read_csv(source)
-    snapshots = []
     for row in table.itertuples(index=False):
         filename = "output/" + row.id + "_timemap.txt"
         snaps = None
@@ -28,7 +27,8 @@ def scrapey(source):
             sleep(5)
         shots = pd.DataFrame(snaps)
         shots.to_csv("csv/" + row.id + "_snapshots.csv")
-    # write snapshots to a file
+        # use os.makedirs() to create a folder for school
+        # run through the snaps array and request each item, then save into that folder as YYYYMMDD.html
 
 
 def process_timemap(school, timemap):
