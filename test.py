@@ -17,6 +17,8 @@ def scrapey(source):
             content = cache.read()
             cache.close()
             snaps = process_timemap(row, content)
+            print(snaps)
+            print(row.id)
         except FileNotFoundError:
             r = requests.get("http://web.archive.org/web/timemap/link/%s" % row.page)
             cache = open(filename, "wb")
@@ -25,8 +27,28 @@ def scrapey(source):
             snaps = process_timemap(row, r.content.decode())
             print("Sleeping for 5 seconds")
             sleep(5)
-        shots = pd.DataFrame(snaps)
-        shots.to_csv("csv/" + row.id + "_snapshots.csv")
+    for snap in snaps:
+        os.makedirs("snapshots/%s" % snap["name"],exist_ok=True)
+        date = snap["datetime"].strftime("%Y%m%d")
+        print(snap["name"])
+        #try:
+           # pic = open(f'{snap["name"]}/{date}.html', "r")
+           # pic.read()
+            #pic.close
+        #except FileNotFoundError:
+            #grab = requests.get(snap['url'])
+            #pic = open(f'{snap["name"]}/{date}.html', "wb")
+            #pic.write(grab.content)
+            #pic.close()
+            #print("Sleeping for 6 seconds")
+            #sleep(6)
+        
+        #make the request 
+        #write request content to pic
+        #close pic reference 
+      
+        #shots = pd.DataFrame(snaps)
+        #shots.to_csv("csv/" + row.id + "_snapshots.csv")
         # use os.makedirs() to create a folder for school
         # run through the snaps array and request each item, then save into that folder as YYYYMMDD.html
 
@@ -54,6 +76,8 @@ def process_timemap(school, timemap):
             row["datetime"] = email.utils.parsedate_to_datetime(row["datetime"])
         snapshots.append(row)
         #I've created a basic filter but I want to create a more dynamic filter that pulls one snapshot per year. 
+    if len(snapshots) == 0:
+        return []
     snapshots.sort(key = lambda row: row["datetime"] )
     current = snapshots[0]
     shoots = [ current ]
@@ -66,6 +90,7 @@ def process_timemap(school, timemap):
         else:
             continue
     return shoots
+   
     
            
 
