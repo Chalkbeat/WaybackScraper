@@ -36,17 +36,21 @@ def scrapey(source):
             os.makedirs("snapshots/%s" % snap["name"],exist_ok=True)
             date = snap["datetime"].strftime("%Y%m%d")
             print(snap["name"], date)
-        #try:
-           # pic = open(f'{snap["name"]}/{date}.html', "r")
-           # pic.read()
-            #pic.close
-        #except FileNotFoundError:
-            #grab = requests.get(snap['url'])
-            #pic = open(f'{snap["name"]}/{date}.html', "wb")
-            #pic.write(grab.content)
-            #pic.close()
-            #print("Sleeping for 6 seconds")
-            #sleep(6)
+            photogs = f'snapshots/{snap["name"]}/{date}.html'
+            try:
+                print(snap["name"])
+                print(date)
+                pic = open(photogs, "r")
+                pic.read()
+                pic.close
+            except FileNotFoundError:
+                print("requesting")
+                grab = requests.get(snap['url'])
+                pic = open(photogs, "wb")
+                pic.write(grab.content)
+                pic.close()
+                print("Sleeping for 6 seconds")
+                sleep(6)
 
         #make the request
         #write request content to pic
