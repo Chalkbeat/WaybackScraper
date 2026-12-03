@@ -49,17 +49,10 @@ def scrapey(source):
                 pic = open(photogs, "wb")
                 pic.write(grab.content)
                 pic.close()
-                print("Sleeping for 6 seconds")
-                sleep(6)
+                print("Sleeping for 500 seconds")
+                sleep(500)
 
-        #make the request
-        #write request content to pic
-        #close pic reference
-
-        #shots = pd.DataFrame(snaps)
-        #shots.to_csv("csv/" + row.id + "_snapshots.csv")
-        # use os.makedirs() to create a folder for school
-        # run through the snaps array and request each item, then save into that folder as YYYYMMDD.html
+       
 
 
 def process_timemap(school, timemap):
