@@ -17,7 +17,4 @@ It also uses the following libraries:
     - pandas: Install [here](https://pandas.pydata.org/docs/getting_started/install.html)  
     - requests: Install [here](https://pypi.org/project/requests/)
 
-## .gitignore
-
-The .gitignore file hides the raw data, outputs and test files used in the Civic News Company's WayBack scraping. 
-
+## Schema 
