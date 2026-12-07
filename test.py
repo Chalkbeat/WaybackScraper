@@ -73,12 +73,15 @@ def process_timemap(school, timemap):
     lines = timemap.split(",\n")
     #iterate through the lines 
     for line in lines:
+        print(line)
         # the URL is always first, followed by a list of attrib="value" pairs, separated by ;
         # so split the line to isolate pairs 
         url, *attribs = line.split("; ")
         # trim the angle brackets off the URL
+        #I believe this line takes away the extra characters
         url = re.sub(r"^<|>$", "", url)
         #unclear what the line beneath this does. 
+        #I believe it breaks the line apart and so that "url" and "name" become headers
         row = { "url": url, "name": school.name }
         # for each attribute pair, split it and add its key/value to the row object (unclear what this means)
         for attrib in attribs:
