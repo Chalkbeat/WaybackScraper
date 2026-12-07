@@ -18,3 +18,7 @@ It also uses the following libraries:
     - requests: Install [here](https://pypi.org/project/requests/)
 
 ## Schema 
+This application expects users to have a csv file  which will be input to scrapey(). The sheet should have the following headers.
+- id
+- school
+- name
