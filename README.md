@@ -14,8 +14,8 @@ To use the scraper clone the repository in your code editor by either trhough th
 This scraper is coded in Python, which you can download [here](https://www.python.org/downloads/) if you have not already. 
 
 It also uses the following libraries: 
-pandas | Install [here](https://pandas.pydata.org/docs/getting_started/install.html)  
-requests| Install [here](https://pypi.org/project/requests/)
+- pandas | Install [here](https://pandas.pydata.org/docs/getting_started/install.html)  
+- requests| Install [here](https://pypi.org/project/requests/)
 
 ## Schema 
 This application expects users to have a csv file which will be input to scrapey(). This is the file the scraper will scan for links to make requests. The sheet should have the following headers.
