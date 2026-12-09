@@ -25,5 +25,7 @@ This application expects users to have a csv file which will be input to scrapey
 - page (contains link to page)
 
 If you run the program you will get the following folders:
+| Folder| description|
+| --- | ---|
 | output | a record of all snapshots of the links under the page column in the original csv file with all attributes. Files are named based off of the id column. |
 | snapshots | contains folders using the 'name' column in the original csv, inside folder files with the html from each snapshot. Those files are named based on the date the snapshot was taken in the following convention: YYYYMMDD|
