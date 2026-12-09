@@ -14,11 +14,16 @@ To use the scraper clone the repository in your code editor by either trhough th
 This scraper is coded in Python, which you can download [here](https://www.python.org/downloads/) if you have not already. 
 
 It also uses the following libraries: 
-    - pandas: Install [here](https://pandas.pydata.org/docs/getting_started/install.html)  
-    - requests: Install [here](https://pypi.org/project/requests/)
+pandas | Install [here](https://pandas.pydata.org/docs/getting_started/install.html)  
+requests| Install [here](https://pypi.org/project/requests/)
 
 ## Schema 
-This application expects users to have a csv file  which will be input to scrapey(). The sheet should have the following headers.
+This application expects users to have a csv file which will be input to scrapey(). This is the file the scraper will scan for links to make requests. The sheet should have the following headers.
 - id
 - school
 - name
+- page (contains link to page)
+
+If you run the program you will get the following folders:
+| output | a record of all snapshots of the links under the page column in the original csv file with all attributes. Files are named based off of the id column. |
+| snapshots | contains folders using the 'name' column in the original csv, inside folder files with the html from each snapshot. Those files are named based on the date the snapshot was taken in the following convention: YYYYMMDD|
